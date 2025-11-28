@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Impact — FoodWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-gradient: linear-gradient(45deg, #00c853, #009624);
+    --header-gradient: linear-gradient(90deg, #4CAF50, #2e7d32);
+    --bg-gradient: linear-gradient(135deg, #eef2f3, #d9e4dd);
+    --card-bg: #ffffff;
+    --text-dark: #333;
+    --text-muted: #666;
+    --fact-bg: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    --alert-bg: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* --- Navigation --- */
+  header {
+    background: var(--header-gradient);
+    padding: 28px;
+    color: white;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  nav a {
+    color: #333;
+    margin: 0 12px;
+    font-size: 16px;
+    padding: 10px 24px;
+    border-radius: 35px;
+    transition: .3s;
+    font-weight: 600;
+    border: 2px solid #4CAF50;
+    text-decoration: none;
+    background: rgba(255, 255, 255, .65);
+    display: inline-block;
+  }
+
+  nav a:hover {
+    background: #4CAF50;
+    color: white;
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,.2);
+  }
+
+  /* --- Hero Section --- */
+  .page-hero {
+    /* Using a sprout image to signify nature and growth */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.8);
+  }
+
+  .page-hero h1 { font-size: 52px; font-weight: 800; margin-bottom: 15px; }
+  .page-hero p { font-size: 20px; max-width: 750px; font-weight: 500; opacity: 0.95; }
+
+  /* --- Layout --- */
+  .container { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+
+  /* --- Sections --- */
+  h2.section-title {
+    text-align: center;
+    font-size: 34px;
+    color: #2d572c;
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+
+  /* --- The 3-Pillar Grid --- */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+  }
+
+  .impact-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.6);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .impact-card:hover { transform: translateY(-10px); box-shadow: 0 20px 45px rgba(0,0,0,0.12); }
+
+  .icon-box {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e8f5e9, #ffffff);
+    display: grid; place-items: center;
+    font-size: 36px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+    border: 2px solid #e0f2f1;
+  }
+
+  .impact-card h3 { color: #2e7d32; font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .impact-card p { color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+  
+  .stat-highlight {
+    background: #f1f8e9;
+    color: #33691e;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: auto;
+  }
+
+  /* --- The Domino Effect (Flex Row) --- */
+  .domino-section {
+    background: white;
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    margin-bottom: 80px;
+  }
+  
+  .domino-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+
+  .domino-step {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 16px;
+    border: 1px solid #eee;
+  }
+
+  .domino-step h4 { font-size: 18px; margin: 10px 0; color: #333; }
+  .domino-step p { font-size: 13px; color: #666; }
+  
+  .arrow { font-size: 24px; color: #ccc; }
+
+  /* --- Methane Alert Box --- */
+  .alert-box {
+    background: var(--alert-bg);
+    padding: 40px;
+    border-radius: 24px;
+    border-left: 8px solid #ff9800;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 60px;
+    box-shadow: 0 10px 30px rgba(255, 152, 0, 0.1);
+  }
+
+  .alert-content h3 { color: #e65100; font-size: 24px; margin-bottom: 8px; }
+  .alert-content p { color: #5d4037; font-size: 16px; }
+
+  /* --- CTA --- */
+  .cta-container { text-align: center; padding: 40px; }
+  .btn {
+    display: inline-block;
+    background: var(--green-gradient);
+    color: white;
+    padding: 18px 45px;
+    font-size: 18px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+
+  /* --- Footer --- */
+  footer { background: #222; color: white; padding: 30px; text-align: center; font-size: 16px; margin-top: auto; }
+
+  /* --- Responsive --- */
+  @media (max-width: 768px) {
+    .page-hero h1 { font-size: 32px; }
+    .domino-row { flex-direction: column; }
+    .arrow { transform: rotate(90deg); margin: 10px 0; }
+    .alert-box { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>FoodWise - Reduce Food Waste</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="reduce.html">Why Reduce Waste?</a>
+  <a href="FEATURES.html">Features</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="page-hero">
+  <h1>The Hidden Cost of Waste</h1>
+  <p>When you throw away food, you aren't just tossing an ingredient. You're throwing away the fresh water, land, labor, and energy it took to create it.</p>
+</div>
+
+<main class="container">
+
+  <!-- Pillar Grid -->
+  <h2 class="section-title">Three Dimensions of Impact</h2>
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="icon-box">💧</div>
+      <h3>Water Footprint</h3>
+      <p>Agriculture accounts for 70% of global freshwater use. When we waste food, we waste that water.</p>
+      <div class="stat-highlight">1 Burger = 90 mins of showering</div>
+    </div>
+
+    <div class="impact-card">
+      <div class="icon-box">💸</div>
+      <h3>Economic Loss</h3>
+      <p>The average family of four throws away nearly $1,500 worth of food every single year.</p>
+      <div class="stat-highlight">$1.2 Trillion lost globally</div>
+    </div>
+
+    <div class="impact-card">
+      <div class="icon-box">🌾</div>
+      <h3>Land Usage</h3>
+      <p>We use a landmass larger than China to grow food that is never eaten, destroying biodiversity for nothing.</p>
+      <div class="stat-highlight">28% of agricultural land wasted</div>
+    </div>
+  </div>
+
+  <!-- Methane Alert -->
+  <div class="alert-box">
+    <div style="font-size:60px; line-height:1;">⚠</div>
+    <div class="alert-content">
+      <h3>The Landfill Problem</h3>
+      <p>When food rots in a landfill, it doesn't just compost. Because it lacks oxygen, it releases <strong>Methane</strong>, a greenhouse gas 25x more potent than Carbon Dioxide at trapping heat in the atmosphere.</p>
+    </div>
+  </div>
+
+  <!-- The Lifecycle Section -->
+  <div class="domino-section">
+    <h2 class="section-title" style="margin-bottom:10px;">The Domino Effect</h2>
+    <p style="text-align:center; color:#666; margin-bottom:30px;">How one wasted apple impacts the entire chain.</p>
+    
+    <div class="domino-row">
+      <div class="domino-step">
+        <div style="font-size:30px; margin-bottom:10px;">🚜</div>
+        <h4>Production</h4>
+        <p>Fuel for tractors, fertilizer, and labor is used to grow the crop.</p>
+      </div>
+      
+      <div class="arrow">➔</div>
+
+      <div class="domino-step">
+        <div style="font-size:30px; margin-bottom:10px;">🚛</div>
+        <h4>Transport</h4>
+        <p>Trucks and ships burn fossil fuels to move food to your store.</p>
+      </div>
+
+      <div class="arrow">➔</div>
+
+      <div class="domino-step">
+        <div style="font-size:30px; margin-bottom:10px;">❄</div>
+        <h4>Storage</h4>
+        <p>Electricity keeps food cold in supermarkets and your fridge.</p>
+      </div>
+
+      <div class="arrow">➔</div>
+
+      <div class="domino-step">
+        <div style="font-size:30px; margin-bottom:10px;">🗑</div>
+        <h4>The Trash</h4>
+        <p>If tossed, all previous energy is lost, plus landfill emissions begin.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-container">
+    <h2>Stop the cycle. Start tracking.</h2>
+    <p style="color:var(--text-muted); font-size:16px; margin-bottom:20px;">Small changes in your kitchen lead to massive changes for the planet.</p>
+    <a href="index.html" class="btn">Join FoodWise Today</a>
+  </div>
+
+</main>
+
+<footer id="contact">
+  © 2025 FoodWise | Contact: foodwise@example.com
+</footer>
+
+</body>
+</html>

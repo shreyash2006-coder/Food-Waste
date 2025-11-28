@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Features — FoodWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-gradient: linear-gradient(45deg, #00c853, #009624);
+    --orange-gradient: linear-gradient(45deg, #ff9800, #ff5722);
+    --header-gradient: linear-gradient(90deg, #4CAF50, #2e7d32);
+    --bg-gradient: linear-gradient(135deg, #eef2f3, #d9e4dd);
+    --card-bg: #ffffff;
+    --text-dark: #333;
+    --text-muted: #666;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* --- Header & Nav (Adapted from Home Page) --- */
+  header {
+    background: var(--header-gradient);
+    padding: 28px;
+    color: white;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  nav a {
+    color: #333;
+    margin: 0 12px;
+    font-size: 16px; /* Adjusted slightly for space */
+    padding: 10px 24px;
+    border-radius: 35px;
+    transition: .3s;
+    font-weight: 600;
+    border: 2px solid #4CAF50;
+    text-decoration: none;
+    background: rgba(255, 255, 255, .65);
+    display: inline-block;
+  }
+
+  nav a:hover {
+    background: #4CAF50;
+    color: white;
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,.2);
+  }
+
+  /* --- Hero Section (Adapted style, preserved original height) --- */
+  .hero {
+    background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0') center/cover no-repeat;
+    height: 180px; /* Slight increase for breathing room */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 38px;
+    font-weight: 800;
+    text-shadow: 2px 2px 12px black;
+    text-align: center;
+  }
+
+  /* --- Layout & Utilities --- */
+  .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+  
+  .intro { 
+    display: flex; 
+    gap: 30px; 
+    align-items: center; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    margin-bottom: 40px;
+  }
+  
+  .intro h1 { 
+    margin: 0 0 10px 0; 
+    font-size: 34px; 
+    color: #2d572c; /* Matching Section H2 color */
+  }
+  
+  .intro p { 
+    margin: 0; 
+    color: var(--text-dark); 
+    max-width: 760px; 
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* --- Filters (Chips) --- */
+  .filters { display: flex; gap: 12px; flex-wrap: wrap; }
+  
+  .chip {
+    padding: 10px 24px;
+    border-radius: 35px;
+    background: rgba(255,255,255,0.8);
+    border: 2px solid #ccc;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+    font-family: 'Poppins', sans-serif;
+    color: #555;
+  }
+  
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: #4CAF50;
+    color: #2d572c;
+  }
+
+  .chip.active {
+    background: var(--green-gradient);
+    color: #fff;
+    border: 2px solid transparent;
+    box-shadow: 0 6px 18px rgba(0,150,36,0.3);
+    transform: scale(1.05);
+  }
+
+  /* --- Grid & Cards --- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  
+  .feature {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: 20px; /* More rounded */
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: transform .3s ease, box-shadow .3s ease;
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+  
+  .feature:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  }
+  
+  .ficon {
+    width: 64px; 
+    height: 64px; 
+    border-radius: 16px; 
+    display: grid; 
+    place-items: center; 
+    background: linear-gradient(135deg, #e8f5e9, #ffffff); 
+    flex: 0 0 64px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  
+  .ficon svg { width: 32px; height: 32px; stroke: #2e7d32; stroke-width: 1.5; fill: none; }
+  
+  .ftitle { font-size: 20px; margin: 0 0 8px 0; color: #2d572c; font-weight: 700; }
+  .fdesc { margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.5; }
+  
+  .tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { 
+    font-size: 12px; 
+    padding: 6px 12px; 
+    border-radius: 20px; 
+    background: #e8f5e9; 
+    color: #2e7d32; 
+    font-weight: 600;
+  }
+
+  /* --- Detailed View Card --- */
+  .detail-card {
+    margin-top: 40px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 30px;
+    align-items: start;
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+  
+  .detail-header { display: flex; align-items: center; gap: 16px; }
+  .detail-header h3 { margin: 0; font-size: 24px; color: #2d572c; }
+  
+  .important {
+    background: #fff8e1;
+    border-left: 5px solid #ff8f00;
+    padding: 16px;
+    border-radius: 8px;
+    color: #6d4c00;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+
+  /* --- Expiry List Items --- */
+  .expiry-list { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+  
+  .expiry-item {
+    display: flex; gap: 14px; align-items: center;
+    background: #f9fbf9;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #eee;
+    transition: .2s;
+  }
+  .expiry-item:hover { transform: translateX(5px); }
+
+  .expiry-thumb { width: 72px; height: 72px; border-radius: 12px; flex: 0 0 72px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .expiry-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  
+  .expiry-meta { flex: 1; }
+  .expiry-meta h4 { margin: 0 0 4px 0; font-size: 17px; color: #333; }
+  .expiry-meta p { margin: 0; color: #777; font-size: 13px; }
+  
+  .days-left { margin-top: 6px; font-size: 13px; font-weight: 600; color: #2e7d32; }
+  
+  .progress { height: 8px; background: #e0e0e0; border-radius: 8px; margin-top: 8px; overflow: hidden; }
+  .bar { height: 100%; background: var(--green-gradient); width: 0%; border-radius: 8px; }
+
+  /* --- Buttons / CTA --- */
+  .cta { display: flex; gap: 16px; align-items: center; margin-top: 30px; }
+  
+  .btn {
+    background: var(--green-gradient);
+    color: #fff;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 40px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    transition: .3s;
+    display: inline-block;
+  }
+  .btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+
+  .ghost {
+    padding: 14px 28px;
+    border-radius: 40px;
+    border: 2px solid #4CAF50;
+    background: transparent;
+    color: #2e7d32;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+    display: inline-block;
+  }
+  .ghost:hover { background: #4CAF50; color: #fff; transform: translateY(-4px); }
+
+  /* --- Footer --- */
+  footer {
+    background: #222;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-top: 60px;
+    font-size: 16px;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 960px) { .detail-card { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) {
+    .hero { font-size: 28px; }
+    .intro { flex-direction: column; align-items: flex-start; }
+    nav a { margin: 0 5px; padding: 8px 16px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>FoodWise - Reduce Food Waste</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="reduce.html">Why Reduce Waste?</a>
+  <a href="FEATURES.html">Features</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="hero">Smart features to cut food waste</div>
+
+<main class="container">
+  <div class="intro">
+    <div>
+      <h1>Features</h1>
+      <p>Powerful tools to track inventory, plan meals, get smart alerts, and monitor household food usage. Click a category to open detailed recommendations and expiry examples.</p>
+    </div>
+    <div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="inventory">Inventory</button>
+        <button class="chip" data-filter="alerts">Alerts</button>
+        <button class="chip" data-filter="planning">Planning</button>
+        <button class="chip" data-filter="analytics">Analytics</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="feature" data-category="inventory" data-key="inventory">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18" /></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Track Inventory</h3>
+        <p class="fdesc">Add items with quantities and expiry dates. Quickly see what's in your pantry, fridge, or freezer and avoid buying duplicates.</p>
+        <div class="tags"><span class="tag">expiry</span><span class="tag">barcode</span></div>
+      </div>
+    </div>
+
+    <div class="feature" data-category="alerts" data-key="alerts">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2v5"/><path d="M5 10v6a7 7 0 0 0 14 0v-6"/><path d="M10 21h4"/></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Smart Alerts</h3>
+        <p class="fdesc">Get reminders before items expire and suggestions to use ingredients soon. Configure notification frequency and channels.</p>
+        <div class="tags"><span class="tag">reminders</span><span class="tag">custom</span></div>
+      </div>
+    </div>
+
+    <div class="feature" data-category="planning" data-key="planning">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 8V6a2 2 0 0 0-2-2h-2"/><path d="M3 16v2a2 2 0 0 0 2 2h2"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Meal Planning</h3>
+        <p class="fdesc">Create weekly meal plans from what you already have. The planner auto-suggests recipes that use near-expiry ingredients.</p>
+        <div class="tags"><span class="tag">recipes</span><span class="tag">weekly</span></div>
+      </div>
+    </div>
+
+    <div class="feature" data-category="analytics" data-key="analytics">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14v-4"/><path d="M12 14v-8"/><path d="M17 14v-2"/></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Analytics & Insights</h3>
+        <p class="fdesc">Track waste trends, cost savings, and which items are wasted most. Visualize improvements over time with simple charts.</p>
+        <div class="tags"><span class="tag">savings</span><span class="tag">charts</span></div>
+      </div>
+    </div>
+
+    <div class="feature" data-category="planning">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 4 3 7-7-4-7 4 3-7-6-4h7z"/></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Recipe Suggestions</h3>
+        <p class="fdesc">Enter ingredients and get recipe ideas ranked by how well they use items close to expiry.</p>
+        <div class="tags"><span class="tag">AI</span><span class="tag">cook</span></div>
+      </div>
+    </div>
+
+    <div class="feature" data-category="inventory">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M6 3h12v4H6z"/></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Barcode & Quick Add</h3>
+        <p class="fdesc">Add items fast by scanning barcodes or using quick-add templates for common grocery items.</p>
+        <div class="tags"><span class="tag">scan</span><span class="tag">quick</span></div>
+      </div>
+    </div>
+
+    <div class="feature" data-category="alerts">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H5l-2 2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Family Sharing</h3>
+        <p class="fdesc">Share pantry data with family members so everyone can contribute to reducing waste and coordinating meals.</p>
+        <div class="tags"><span class="tag">shared</span><span class="tag">multi-user</span></div>
+      </div>
+    </div>
+
+    <div class="feature" data-category="analytics">
+      <div class="ficon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h8M4 18h12"/></svg>
+      </div>
+      <div>
+        <h3 class="ftitle">Export & Reports</h3>
+        <p class="fdesc">Download CSV reports of inventory and waste history for budgeting or sharing with community programs.</p>
+        <div class="tags"><span class="tag">CSV</span><span class="tag">report</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail" class="detail-card" style="display:none">
+    <div>
+      <div class="detail-header">
+        <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#eaf7ee,#ffffff);display:grid;place-items:center">
+          <svg id="detailIcon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="1.2"><path d="M3 7h18v13H3z"/></svg>
+        </div>
+        <div>
+          <h3 id="detailTitle">Category details</h3>
+          <div id="detailSubtitle" style="color:var(--text-muted);font-size:14px;margin-top:6px">Important guidance and quick tips.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="important" id="importantText"></div>
+
+        <div class="expiry-list" id="expiryList"></div>
+      </div>
+    </div>
+
+    <aside>
+      <h4 style="margin:0 0 8px 0; color:#2d572c;">Quick actions</h4>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <a class="btn" href="contact.html">Request a demo</a>
+        <a class="ghost" href="index.html#features">Back to homepage</a>
+        <div style="margin-top:12px;font-size:14px;color:var(--text-muted)">Tip: you can add expiry dates to each item (YYYY-MM-DD). FoodWise will show remaining days and suggest recipes using near-expiry items.</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="cta">
+    <a class="btn" href="contact.html">Request a demo</a>
+    <a class="ghost" href="index.html#features">Back to homepage features</a>
+  </div>
+</main>
+
+<footer>© 2025 FoodWise | Contact: foodwise@example.com</footer>
+
+<script>
+  const chips=document.querySelectorAll('.chip');
+  const features=document.querySelectorAll('.feature');
+  const detail=document.getElementById('detail');
+  const detailTitle=document.getElementById('detailTitle');
+  const detailSubtitle=document.getElementById('detailSubtitle');
+  const detailIcon=document.getElementById('detailIcon');
+  const importantText=document.getElementById('importantText');
+  const expiryList=document.getElementById('expiryList');
+
+  const categoryData={
+    all:{
+      title:'All features',
+      subtitle:'Overview and best practices to reduce food waste.',
+      icon:'<path d="M3 7h18v13H3z"/><path d="M6 3h12v4H6z"/>',
+      important:'Maintain a weekly check: review items with expiry within 7 days and plan meals around them. Label leftovers with the date and store at optimum temperature to extend shelf life.'
+    },
+    inventory:{
+      title:'Inventory best practices',
+      subtitle:'How to add items, set correct expiry types, and use quick-add.',
+      icon:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18" />',
+      important:'Always set the best-by/use-by date and store perishables in the coldest part of the fridge. Use “first in, first out” (FIFO) for pantry rotation.'
+    },
+    alerts:{
+      title:'Alerts & reminders',
+      subtitle:'When and how to remind users about near-expiry food.',
+      icon:'<path d="M12 2v5"/><path d="M5 10v6a7 7 0 0 0 14 0v-6"/><path d="M10 21h4"/>',
+      important:'Set alerts at 7 days, 3 days, and 1 day before expiry. Add a “use now” notification that includes recipe suggestions using that item.'
+    },
+    planning:{
+      title:'Meal planning tips',
+      subtitle:'Plan meals based on near-expiry items and leftovers.',
+      icon:'<path d="M21 8V6a2 2 0 0 0-2-2h-2"/><path d="M3 16v2a2 2 0 0 0 2 2h2"/><circle cx="12" cy="12" r="3"/>',
+      important:'Create a “use first” meal slot in the weekly planner to prioritize recipes that consume the most at-risk ingredients.'
+    },
+    analytics:{
+      title:'Analytics & reporting',
+      subtitle:'What to track and why it matters.',
+      icon:'<path d="M3 3v18h18"/><path d="M7 14v-4"/><path d="M12 14v-8"/><path d="M17 14v-2"/>',
+      important:'Track waste by category and cost. Aim to reduce wasted weight by 25% over three months by focusing on top 3 wasted items.'
+    }
+  };
+
+  const sampleExpiry={
+    inventory:[
+      {name:'Milk (Organic)',img:'https://www.health.com/thmb/hhFKeZGVtmS18LXSWpe4vct69qk=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/Health-GettyImages-IsOrganicMilkBetterForYou-7e90f834800447ddb43ddbd499260095.jpg',expiry:addDays(3)},
+      {name:'Spinach (Bag)',img:'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2',expiry:addDays(1)},
+      {name:'Sourdough Bread',img:'https://images.unsplash.com/photo-1542838132-92c53300491e',expiry:addDays(5)}
+    ],
+    alerts:[
+      {name:'Yogurt (Greek)',img:'https://www.daringgourmet.com/wp-content/uploads/2021/01/How-to-Make-Yogurt-7.jpg',expiry:addDays(2)},
+      {name:'Chicken (Raw)',img:'chicken.jpg.jpg',expiry:addDays(1)}
+    ],
+    planning:[
+      {name:'Tomatoes',img:'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce',expiry:addDays(4)},
+      {name:'Bell Pepper',img:'https://5.imimg.com/data5/IP/YW/MY-58060047/bell-paper-28red-2c-green-2c-yellow-29-1000x1000.jpg',expiry:addDays(6)}
+    ],
+    analytics:[
+      {name:'Apples (Bag)',img:'https://images.unsplash.com/photo-1567306301408-9b74779a11af',expiry:addDays(8)},
+      {name:'Cheese Block',img:'https://images.contentstack.io/v3/assets/bltcedd8dbd5891265b/blt02cf680667522d24/66707e8470fb6fb1b0d72705/types-of-cheese-hero.jpg?q=70&width=828&auto=webp',expiry:addDays(10)}
+    ],
+    all:[]
+  };
+
+  function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+
+  function daysUntil(dateStr){
+    const now=new Date();const d=new Date(dateStr);const diff=Math.ceil((d - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/(1000*60*60*24));return diff
+  }
+
+  function renderExpiryList(list){
+    expiryList.innerHTML='';
+    if(!list||list.length===0){expiryList.innerHTML='<div style="color:var(--text-muted);margin-top:12px">No expiry examples for this category.</div>';return}
+    list.forEach(item=>{
+      const days=daysUntil(item.expiry);
+      const pct=Math.max(8, Math.min(100, Math.round(((30-days)/30)*100)));
+      const el=document.createElement('div');
+      el.className='expiry-item';
+      el.innerHTML=`<div class="expiry-thumb"><img src="${item.img}?w=200&q=60" alt="${item.name}"></div>
+        <div class="expiry-meta">
+          <h4>${item.name}</h4>
+          <p>Expiry: ${item.expiry}</p>
+          <div class="days-left">${days>=0?days+' day(s) left':'Expired'}</div>
+          <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+        </div>`;
+      expiryList.appendChild(el);
+    });
+  }
+
+  function openDetail(key){
+    const data=categoryData[key]||categoryData.all;
+    detailTitle.textContent=data.title;
+    detailSubtitle.textContent=data.subtitle;
+    detailIcon.innerHTML=data.icon;
+    importantText.textContent=data.important;
+    const listKey = key==='all' ? 'inventory' : key;
+    renderExpiryList(sampleExpiry[listKey] || []);
+    detail.style.display='grid';
+    setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}),50);
+  }
+
+  chips.forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      chips.forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f=chip.dataset.filter;
+      features.forEach(card=>{
+        if(f==='all') card.style.display='flex';
+        else card.style.display = card.dataset.category === f ? 'flex' : 'none';
+      });
+      openDetail(f);
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded',()=>{openDetail('all')});
+</script>
+
+</body>
+</html>

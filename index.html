@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FoodWise - Reduce Food Waste</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Poppins',Arial,sans-serif;
+background:linear-gradient(135deg,#eef2f3,#d9e4dd);
+overflow-x:hidden;
+}
+header{
+background:linear-gradient(90deg,#4CAF50,#2e7d32);
+padding:28px;
+color:white;
+text-align:center;
+font-size:36px;
+font-weight:700;
+letter-spacing:2px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+nav{
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+padding:18px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+nav a{
+color:#333;
+margin:0 22px;
+font-size:18px;
+padding:12px 28px;
+border-radius:35px;
+transition:.3s;
+font-weight:600;
+border:2px solid #4CAF50;
+text-decoration:none;
+background:rgba(255,255,255,.65);
+}
+nav a:hover{
+background:#4CAF50;
+color:white;
+transform:translateY(-4px) scale(1.06);
+box-shadow:0 6px 18px rgba(0,0,0,.2);
+}
+.hero{
+background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0') center/cover;
+height:450px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+text-shadow:2px 2px 12px black;
+}
+.hero h1{
+font-size:55px;
+font-weight:800;
+}
+.hero button{
+margin-top:30px;
+padding:16px 45px;
+font-size:22px;
+border:none;
+background:linear-gradient(45deg,#ff9800,#ff5722);
+color:#fff;
+border-radius:40px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+.hero button:hover{
+transform:scale(1.12);
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.section{
+padding:70px 30px;
+text-align:center;
+}
+.section h2{
+font-size:34px;
+margin-bottom:20px;
+color:#2d572c;
+}
+
+.cta-buttons button{
+margin:15px;
+padding:16px 38px;
+font-size:19px;
+border-radius:40px;
+cursor:pointer;
+font-weight:600;
+border:none;
+transition:.3s;
+color:white;
+}
+
+.primary{
+background:linear-gradient(45deg,#00c853,#009624);
+}
+.primary:hover{
+transform:translateY(-5px) scale(1.06);
+box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+
+.secondary{
+background:linear-gradient(45deg,#ff6f00,#ff8f00);
+}
+.secondary:hover{
+transform:translateY(-5px) scale(1.06);
+box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+
+footer{
+background:#222;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:40px;
+font-size:16px;
+}
+@media(max-width:768px){
+.hero h1{font-size:38px;}
+.hero button{font-size:18px;padding:12px 32px;}
+nav a{margin:0 10px;padding:10px 16px;}
+}
+</style>
+</head>
+<body>
+
+<header>FoodWise - Reduce Food Waste</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="reduce.html">Why Reduce Waste?</a>
+<a href="FEATURES.html">Features</a>
+<a href="tips.html">Tips</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="hero">
+<h1>Save Food, Shape the Future</h1>
+<button>Get Started</button>
+</div>
+
+<section class="section" id="why">
+<h2>Why Reducing Food Waste Truly Matters</h2>
+<p style="font-size:18px;max-width:800px;margin:auto;">Every meal saved today becomes a step toward a cleaner planet, stronger communities, and a brighter tomorrow. FoodWise empowers you to take meaningful actions that protect the environment and reduce waste effortlessly.</p>
+
+<div class="cta-buttons">
+<button class="primary">Be Part of the Change</button>
+<button class="secondary">Explore Insights</button>
+</div>
+</section>
+
+<section class="section" id="tips">
+<h2>Smart Daily Food-Saving Habits</h2>
+<p>✔ Store ingredients wisely<br>✔ Turn leftovers into new recipes<br>✔ Track expiry dates weekly<br>✔ Buy only what you need</p>
+</section>
+
+<footer id="contact">
+© 2025 FoodWise | Contact: foodwise@example.com
+</footer>
+
+</body>
+</html>

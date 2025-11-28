@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact — FoodWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-gradient: linear-gradient(45deg, #00c853, #009624);
+    --header-gradient: linear-gradient(90deg, #4CAF50, #2e7d32);
+    --bg-gradient: linear-gradient(135deg, #eef2f3, #d9e4dd);
+    --card-bg: #ffffff;
+    --text-dark: #333;
+    --text-muted: #666;
+    --input-bg: #f9fbf9;
+    --border-color: #e0e0e0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* --- Header & Nav (Consistent with Features Page) --- */
+  header {
+    background: var(--header-gradient);
+    padding: 28px;
+    color: white;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  nav a {
+    color: #333;
+    margin: 0 12px;
+    font-size: 16px;
+    padding: 10px 24px;
+    border-radius: 35px;
+    transition: .3s;
+    font-weight: 600;
+    border: 2px solid #4CAF50;
+    text-decoration: none;
+    background: rgba(255, 255, 255, .65);
+    display: inline-block;
+  }
+
+  nav a:hover {
+    background: #4CAF50;
+    color: white;
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,.2);
+  }
+
+  /* --- Hero Section --- */
+  .hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0') center/cover no-repeat;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 800;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  /* --- Layout & Grid --- */
+  .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+  
+  .grid { display: grid; grid-template-columns: 1fr 420px; gap: 30px; }
+  
+  /* --- Card Styling --- */
+  .card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+  
+  h2 { margin-top: 0; font-size: 26px; color: #2d572c; margin-bottom: 16px; font-weight: 700; }
+  
+  .note { font-size: 15px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+
+  /* --- Form Styling --- */
+  form { display: flex; flex-direction: column; gap: 16px; }
+  
+  label { font-size: 14px; font-weight: 600; color: #444; margin-bottom: 4px; display: block; }
+  
+  input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+  }
+  
+  input:focus, textarea:focus {
+    border-color: #4CAF50;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.1);
+  }
+  
+  textarea { min-height: 160px; resize: vertical; }
+  
+  .row { display: flex; gap: 16px; }
+  .row .col { flex: 1; }
+  
+  .btn {
+    background: var(--green-gradient);
+    color: #fff;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 40px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    transition: .3s;
+    display: inline-block;
+  }
+  
+  .btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  .email-link { color: #2e7d32; font-weight: 600; text-decoration: none; }
+  .email-link:hover { text-decoration: underline; }
+
+  /* --- Sidebar Info Styling --- */
+  .info-list { display: flex; flex-direction: column; gap: 20px; }
+  
+  .info-item { display: flex; gap: 16px; align-items: flex-start; }
+  
+  .icon {
+    width: 48px; 
+    height: 48px; 
+    flex: 0 0 48px;
+    background: linear-gradient(135deg, #e8f5e9, #ffffff);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  
+  .info-item strong { display: block; font-size: 16px; color: #333; margin-bottom: 2px; }
+  .info-item .note { margin: 0; font-size: 14px; }
+
+  /* --- Socials --- */
+  .socials { display: flex; gap: 12px; margin-top: 10px; }
+  
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #eee;
+    text-decoration: none;
+    transition: .3s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  
+  .socials a:hover {
+    background: #e8f5e9;
+    transform: translateY(-3px);
+    border-color: #4CAF50;
+  }
+
+  .map {
+    width: 100%;
+    height: 240px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .success {
+    display: none;
+    padding: 16px;
+    border-radius: 12px;
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #c8e6c9;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  /* --- Footer --- */
+  footer {
+    background: #222;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-top: 60px;
+    font-size: 16px;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) {
+    .row { flex-direction: column; gap: 16px; }
+    nav a { margin: 0 5px; padding: 8px 16px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>FoodWise - Reduce Food Waste</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="reduce.html">Why Reduce Waste?</a>
+  <a href="FEATURES.html">Features</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="hero">Get in touch — let's reduce waste together</div>
+
+<main class="container">
+  <div class="grid">
+    <section class="card">
+      <h2>Contact Us</h2>
+      <p class="note">Have a question, feedback, or want to collaborate? Send a message and we’ll reply soon.</p>
+      
+      <div class="success" id="success">Message sent. Thank you!</div>
+      
+      <form id="contactForm" novalidate>
+        <div class="row">
+          <div class="col">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your Name" required />
+          </div>
+          <div class="col">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        
+        <div>
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="How can we help?" required />
+        </div>
+        
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+        </div>
+        
+        <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn" type="submit">Send Message</button>
+          <span style="font-size:14px; color:var(--text-muted)">Or email us at <a href="mailto:foodwise@example.com" class="email-link">foodwise@example.com</a></span>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2>Reach Out</h2>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 8V7l-3 2-2-1-3 2-3-1-3 2V8L3 10v8h18V8z" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <strong>Address</strong>
+            <div class="note">123 Green Lane, City, Country</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92V21a1 1 0 0 1-1.11 1A19 19 0 0 1 3 5.11 1 1 0 0 1 4 4h4.09a1 1 0 0 1 1 .75c.12.73.37 1.44.73 2.08a1 1 0 0 1-.24 1.05L8.91 10.91a13 13 0 0 0 5.18 5.18l1.03-1.69a1 1 0 0 1 1.05-.24c.64.36 1.35.61 2.08.73a1 1 0 0 1 .75 1V21z" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <strong>Phone</strong>
+            <div class="note">+91 98765 43210</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2" stroke="#2e7d32" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <div class="note">foodwise@example.com</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px">
+        <strong style="display:block; margin-bottom:10px;">Follow us</strong>
+        <div class="socials" aria-label="social links">
+          <a href="#" title="Twitter" aria-label="Twitter">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43 1s-1.73.77-2.93 1.25A4.48 4.48 0 0 0 12 6.1 12.8 12.8 0 0 1 1.64 2.16S-0.35 6.33 3.2 9.17a4.48 4.48 0 0 1-2-.55v.06A4.48 4.48 0 0 0 4.48 13a4.52 4.52 0 0 1-2 .08 4.48 4.48 0 0 0 4.18 3.12A9 9 0 0 1 1 18.58 12.7 12.7 0 0 0 7.29 20c8.49 0 13.14-7.03 13.14-13.14l-.01-.6A9.22 9.22 0 0 0 23 3z" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" title="Facebook" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.07C22 6.58 17.52 2 12.03 2S2.06 6.58 2.06 12.07c0 5 3.66 9.12 8.44 9.94v-7.03H8.3v-2.9h2.19V9.8c0-2.17 1.3-3.36 3.3-3.36.96 0 1.97.17 1.97.17v2.16h-1.1c-1.09 0-1.43.68-1.43 1.38v1.66h2.43l-.39 2.9h-2.04V22c4.78-.82 8.44-4.94 8.44-9.93z" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" title="Instagram" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#2e7d32" stroke-width="1.5"/><path d="M16 11.37A4 4 0 1 1 12.63 8" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-top:24px">
+        <strong style="display:block; margin-bottom:10px;">Our Location</strong>
+        <div class="map" aria-hidden="false">
+          <iframe src="https://www.google.com/maps?q=New+Delhi,+India&output=embed" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>© 2025 FoodWise | Contact: foodwise@example.com</footer>
+
+<script>
+  const form=document.getElementById('contactForm');
+  const success=document.getElementById('success');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const data={name:form.name.value.trim(),email:form.email.value.trim(),subject:form.subject.value.trim(),message:form.message.value.trim()};
+    if(!data.name||!data.email||!data.subject||!data.message){
+      alert('Please fill all fields');
+      return;
+    }
+    try{
+      await fetch('/contact', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      form.reset();
+      success.style.display='block';
+      setTimeout(()=>success.style.display='none',4500);
+    }catch(err){
+      window.location.href='mailto:foodwise@example.com?subject='+encodeURIComponent(data.subject)+'&body='+encodeURIComponent('Name: '+data.name+'\n\n'+data.message);
+    }
+  });
+</script>
+
+</body>
+</html>
